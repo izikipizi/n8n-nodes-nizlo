@@ -52,6 +52,8 @@ Restart n8n after installation. Review n8n's current [community-node installatio
 
 The node uses the fixed production API origin and does not accept a custom host, which avoids sending the token to an arbitrary destination.
 
+If the credential test succeeds but an operation returns `403`, compare the operation's required permission with the token's effective permissions. The credential test confirms the token can identify its technician. A device or alert read also requires the appropriate permission in both the token and the technician's current role. For endpoint workflows, use the [first-read checklist](https://izikipizi.github.io/nizlo-msp-operations-resources/rmm-api-integration-preflight-checklist.html?utm_source=github&utm_medium=repository&utm_campaign=n8n_integration&utm_content=credential_first_read#powershell-first-read) to verify one authorized read before scheduling the workflow.
+
 ## Operations
 
 | Resource | Operations | Common filters |
