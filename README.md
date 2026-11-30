@@ -21,6 +21,8 @@ You can read the first 50 active critical alerts from an authorized Nizlo worksp
 
 For endpoint triage, the [offline Windows workflow](https://izikipizi.github.io/nizlo-msp-operations-resources/n8n-rmm-integration.html?utm_source=github&utm_medium=repository&utm_campaign=n8n_integration&utm_content=built_in_http_offline_windows#built-in-offline-windows-template) uses the same built-in node to read one page of up to 100 active Windows endpoints reported offline. It starts inactive and contains no saved credential. Use a token with the `devices.view` scope and the corresponding technician permission in an authorized test workspace.
 
+If either workflow returns `200 OK` with no rows when you expected a match, [verify the token's workspace and permissions](https://izikipizi.github.io/nizlo-msp-operations-resources/n8n-rmm-integration.html?utm_source=github&utm_medium=repository&utm_campaign=n8n_integration&utm_content=readme_workspace_check#verify-workspace-before-empty-result) before changing the filters. Run that check separately using the same local Header Auth credential.
+
 ## Requirements
 
 - self-hosted n8n with community nodes enabled
