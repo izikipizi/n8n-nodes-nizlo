@@ -35,10 +35,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          package_dir="$(mktemp -d)"
+          package_dir="$RUNNER_TEMP/nizlo-package"
+          mkdir "$package_dir"
           npm pack --pack-destination "$package_dir"
           version="$(node -p "require('./package.json').version")"
-          tar -xf "$package_dir/n8n-nodes-nizlo-$version.tgz" -C "$package_dir"
+          archive="n8n-nodes-nizlo-$version.tgz"
+          (cd "$package_dir" && sha256sum "$archive" > SHA256SUMS)
+          tar -xf "$package_dir/$archive" -C "$package_dir"
           image='n8nio/n8n:3.4.1@sha256:95f4fabd308669b35761ccf5b0d0a63526da06135e7e44d19d14694dbfd340be'
           docker pull "$image"
           docker run --rm --network none --entrypoint node \
@@ -46,3 +49,13 @@ jobs:
             --mount "type=bind,source=$package_dir/package,target=/compat/package,readonly" \
             --mount "type=bind,source=$PWD/scripts/verify-n8n-runtime.cjs,target=/compat/verify.cjs,readonly" \
             "$image" /compat/verify.cjs /compat/package 3.4.1
+
+      - name: Save the verified installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: n8n-nodes-nizlo-package
+          path: |
+            ${{ runner.temp }}/nizlo-package/*.tgz
+            ${{ runner.temp }}/nizlo-package/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
