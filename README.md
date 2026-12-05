@@ -88,6 +88,8 @@ npm run lint
 
 The test command performs a clean n8n node build and checks resource routing, query compaction, and response-envelope handling.
 
+CI also loads the package built from this repository on self-hosted n8n 3.4.1 and checks that the node, its credential type, and the two inactive examples are present. This compatibility check uses no account or API token. See the [release list](https://github.com/izikipizi/n8n-nodes-nizlo/releases) for the separately published versions.
+
 ## Publishing
 
 The repository has an npm publishing workflow in [GitHub Actions](.github/workflows/publish.yml) with npm provenance. The workflow requires the tag without its leading `v` to match `package.json`, reruns the build, tests, and official community-node lint rules, and uses npm Trusted Publishing rather than a long-lived repository secret.
