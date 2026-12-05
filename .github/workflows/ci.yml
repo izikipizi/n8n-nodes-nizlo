@@ -30,3 +30,18 @@ jobs:
 
       - name: Lint community node
         run: npm run lint
+
+      - name: Load the packed community node in n8n 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          package_dir="$(mktemp -d)"
+          archive="$(npm pack --ignore-scripts --silent)"
+          tar -xf "$archive" -C "$package_dir"
+          image='n8nio/n8n:3.4.1@sha256:95f4fabd308669b35761ccf5b0d0a63526da06135e7e44d19d14694dbfd340be'
+          docker pull "$image"
+          docker run --rm --network none --entrypoint node \
+            -e N8N_DIAGNOSTICS_ENABLED=false \
+            --mount "type=bind,source=$package_dir/package,target=/compat/package,readonly" \
+            --mount "type=bind,source=$PWD/scripts/verify-n8n-runtime.cjs,target=/compat/verify.cjs,readonly" \
+            "$image" /compat/verify.cjs /compat/package 3.4.1
