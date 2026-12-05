@@ -36,8 +36,9 @@ jobs:
         run: |
           set -euo pipefail
           package_dir="$(mktemp -d)"
-          archive="$(npm pack --ignore-scripts --silent)"
-          tar -xf "$archive" -C "$package_dir"
+          npm pack --pack-destination "$package_dir"
+          version="$(node -p "require('./package.json').version")"
+          tar -xf "$package_dir/n8n-nodes-nizlo-$version.tgz" -C "$package_dir"
           image='n8nio/n8n:3.4.1@sha256:95f4fabd308669b35761ccf5b0d0a63526da06135e7e44d19d14694dbfd340be'
           docker pull "$image"
           docker run --rm --network none --entrypoint node \
