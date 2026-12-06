@@ -10,6 +10,10 @@
 # version matches package.json (for example v0.1.1). No long-lived npm token is
 # required or stored in GitHub when trusted publishing is enabled.
 
+# For the first publication, set a short-lived granular npm token with publish
+# access as the NPM_BOOTSTRAP_TOKEN Actions secret. Remove it after 0.1.1 is live,
+# then configure the npm Trusted Publisher above for subsequent tags.
+
 name: Publish
 
 on:
@@ -50,5 +54,14 @@ jobs:
       - name: Lint community node
         run: npm run lint
 
-      - name: Publish with provenance through n8n node CLI
-        run: npm run release
+      - name: Publish with provenance
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
+        run: |
+          if [[ -n "$NODE_AUTH_TOKEN" ]]; then
+            test "$GITHUB_REF_NAME" = "v0.1.1"
+            npm publish --provenance --access public
+          else
+            npm run release
+          fi
