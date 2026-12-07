@@ -37,14 +37,14 @@ Nizlo personal tokens remain attached to an active technician identity. Their ef
 
 ## Installation
 
-A self-hosted n8n administrator can install the public package from its tagged [GitHub release](https://github.com/izikipizi/n8n-nodes-nizlo/releases/tag/v0.1.0). The first npm registry release and n8n Cloud verification are pending.
+A self-hosted n8n administrator can build and install the source from [GitHub tag v0.1.0](https://github.com/izikipizi/n8n-nodes-nizlo/releases/tag/v0.1.0). The tag resolves to [commit d9ce64e](https://github.com/izikipizi/n8n-nodes-nizlo/tree/d9ce64e8b25abcb280e5cc5ffc3834a121cf850d). npm registry publishing and n8n Cloud verification remain pending.
 
 ```bash
 cd ~/.n8n/nodes
 npm install github:izikipizi/n8n-nodes-nizlo#v0.1.0
 ```
 
-Restart n8n after installation. Review n8n's current [community-node installation guidance](https://docs.n8n.io/integrations/community-nodes/installation/) before adding any third-party package to a production instance.
+From the same directory, run `npm ls n8n-nodes-nizlo --depth=0` and check that it reports `n8n-nodes-nizlo@0.1.0`. Restart n8n after the expected version appears. Review n8n's current [community-node installation guidance](https://docs.n8n.io/integrations/community-nodes/installation-and-management/manual-installation) before adding any third-party package to a production instance.
 
 Running in queue mode? Use the [queue worker installation check](https://izikipizi.github.io/nizlo-msp-operations-resources/n8n-rmm-integration.html?utm_source=github&utm_medium=repository&utm_campaign=n8n_integration&utm_content=readme_queue_worker#queue-worker-install-check) to verify the pinned package and a read-only execution on a worker before scheduling it.
 
