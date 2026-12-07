@@ -46,6 +46,8 @@ npm install github:izikipizi/n8n-nodes-nizlo#v0.1.0
 
 Restart n8n after installation. Review n8n's current [community-node installation guidance](https://docs.n8n.io/integrations/community-nodes/installation/) before adding any third-party package to a production instance.
 
+Running in queue mode? Use the [queue worker installation check](https://izikipizi.github.io/nizlo-msp-operations-resources/n8n-rmm-integration.html?utm_source=github&utm_medium=repository&utm_campaign=n8n_integration&utm_content=readme_queue_worker#queue-worker-install-check) to verify the pinned package and a read-only execution on a worker before scheduling it.
+
 ## Credentials
 
 1. In Nizlo, open **Admin → API Access**.
